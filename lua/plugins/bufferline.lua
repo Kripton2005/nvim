@@ -47,20 +47,28 @@ return {
         end
       },
       highlights = {
-        fill = { bg = "#16161e" },
+        fill = { bg = "NONE" },
+        background = { bg = "NONE" },
+        buffer_visible = { bg = "NONE" },
 
-        -- background = { bg = "#16161e", fg = "#565f89" },
-        -- buffer_selected = { bg = "#1f2335", fg = "#c0caf5", bold = true },
+        buffer_selected = {
+          bg = "NONE",
+          fg = "#cad3f5",
+          bold = true,
+          italic = false,
+          underline = true,
+          sp = "#8aadf4",
+        },
 
-        -- separator = { bg = "#16161e", fg = "#3b4261" },
-        -- separator_selected = { bg = "#1f2335", fg = "#3b4261" },
+        separator = { bg = "NONE" },
+        separator_visible = { bg = "NONE" },
+        separator_selected = { bg = "NONE" },
 
-        -- error = { fg = "#db4b4b", bg = "#1f2335" },
-        -- error_diagnostic = { fg = "#db4b4b", bg = "#1f2335" },
-
-        -- error_selected = { fg = "#db4b4b", bg = "#3b4261", bold = true },
-        -- error_diagnostic_selected = { fg = "#db4b4b", bg = "#3b4261", bold = true },
-      },
+        indicator_selected = {
+          bg = "NONE",
+          fg = "#8aadf4",
+        },
+      }
 
     })
     -- Global Keymaps (These work even if your cursor is in Nvim-Tree)

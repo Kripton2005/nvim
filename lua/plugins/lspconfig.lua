@@ -35,6 +35,7 @@ return {
       vim.lsp.enable('asm_lsp')
       vim.lsp.enable('gdscript')
       vim.lsp.enable('glsl_analyzer')
+      vim.lsp.enable("ts_ls")
 
       local home = vim.fn.expand("~")
       local venv_path = home .. "/work_env"
@@ -53,6 +54,17 @@ return {
         }
       })
       vim.lsp.enable('pyright')
+
+      vim.lsp.config("ruff", {
+        cmd = { venv_path .. "/bin/ruff", "server" },
+        filetypes = { "python" },
+        root_markers = {
+          "pyproject.toml",
+          "ruff.toml",
+          ".git",
+        },
+      })
+      vim.lsp.enable("ruff")
 
       vim.lsp.config('lua_ls', {
         settings = {

@@ -10,8 +10,8 @@ return {
         edit_mode = false,
       },
     },
-    max_width = 100,
-    max_height = 12,
+    max_width = 120,
+    max_height = 60,
     window_overlap_clear_enabled = true,
   },
 }
