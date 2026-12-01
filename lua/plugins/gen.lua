@@ -2,12 +2,12 @@ return {
   "David-Kunz/gen.nvim",
   opts = {
     -- 1. Use the specific version instead of :latest for stability
-    model = "qwen2.5-coder:7b",
+    model = "local-coder",
     display_mode = "float",
     show_model = true,
     no_auto_close = false,
     -- 2. Ensure the port is explicitly defined (Ollama 2026 sometimes flips ipv6/ipv4)
-    host = "localhost",
+    host = "127.0.0.1",
     port = "11434",
   },
 

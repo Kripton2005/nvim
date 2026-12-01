@@ -11,6 +11,7 @@ return {
 
       -- 2. Ensure servers are installed automatically
       require("mason-lspconfig").setup({
+        automatic_enable = false,
         ensure_installed = {
           "lua_ls",        -- Lua (Neovim config)
           "rust_analyzer", -- Rust
@@ -22,13 +23,39 @@ return {
       })
 
 
+      local function python_root_dir(bufnr, on_dir)
+        -- Ignore virtual and special buffers
+        if vim.bo[bufnr].buftype ~= "" then
+          return
+        end
+
+        local name = vim.api.nvim_buf_get_name(bufnr)
+        -- Ignore unnamed buffers and virtual URI paths
+        if name == "" or name:match("^%w[%w+.-]*://") then
+          return
+        end
+
+        local root = vim.fs.root(bufnr, {
+          "pyrightconfig.json",
+          "pyproject.toml",
+          "ruff.toml",
+          ".ruff.toml",
+          "setup.py",
+          "setup.cfg",
+          "requirements.txt",
+          ".git",
+        })
+
+        on_dir(root or vim.fs.dirname(name))
+      end
+
       local capabilities = vim.lsp.protocol.make_client_capabilities()
 
       ---@diagnostic disable-next-line: inject-field
       capabilities.offsetEncoding = { "utf-16" }
 
       -- 1. FIX: Shim the missing Neovim handler for Pyright
-      vim.lsp.handlers["workspace/diagnostic/refresh"] = function(_, _, ctx)
+      vim.lsp.handlers["workspace/diagnostic/refresh"] = function(_, _, _)
         return true
       end
 
@@ -40,29 +67,31 @@ return {
       local home = vim.fn.expand("~")
       local venv_path = home .. "/work_env"
 
-      vim.lsp.config('pyright', {
+      vim.lsp.config("pyright", {
         capabilities = capabilities,
-        cmd = { venv_path .. "/bin/pyright-langserver", "--stdio" },
+        root_dir = python_root_dir,
         settings = {
           python = {
-            pythonPath = venv_path .. "/bin/python",
+            pythonPath = vim.env.CONDA_PREFIX
+                and (vim.env.CONDA_PREFIX .. "/bin/python")
+                or (venv_path .. "/bin/python"),
             analysis = {
               autoSearchPaths = true,
+              diagnosticMode = "openFilesOnly",
               useLibraryCodeForTypes = true,
-            }
-          }
-        }
+              diagnosticSeverityOverrides = {
+                reportPrivateImportUsage = "none",
+              },
+            },
+          },
+        },
       })
-      vim.lsp.enable('pyright')
+      vim.lsp.enable("pyright")
 
       vim.lsp.config("ruff", {
         cmd = { venv_path .. "/bin/ruff", "server" },
         filetypes = { "python" },
-        root_markers = {
-          "pyproject.toml",
-          "ruff.toml",
-          ".git",
-        },
+        root_dir = python_root_dir,
       })
       vim.lsp.enable("ruff")
 

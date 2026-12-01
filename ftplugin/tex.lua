@@ -11,8 +11,8 @@ vim.opt_local.spell = true       -- Turn on spellcheck for your thesis
 vim.opt_local.conceallevel = 2   -- Hide LaTeX code (like \textbf{}) for readability
 vim.opt_local.textwidth = 0      -- Prevent hard-wrapping at a specific char limit
 
--- Optional: If you want a vertical line to see where the "standard" 80 char limit is
-vim.opt_local.colorcolumn = "80"
+-- Optional: If you want a vertical line to see where the "standard" 120 char limit is
+vim.opt_local.colorcolumn = "120"
 
 vim.keymap.set('n', 'j', "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 vim.keymap.set('n', 'k', "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })

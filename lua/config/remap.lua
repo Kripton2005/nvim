@@ -26,7 +26,12 @@ vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move block up" })
 vim.keymap.set("n", "<leader>x", "<cmd>!chmod +x %<CR>", { silent = true })
 vim.keymap.set("n", "<leader>sw", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
 
-vim.keymap.set("n", "<leader>t", ":botright vsplit | term<CR>i", { desc = "Terminal in right split" })
+vim.keymap.set("n", "<leader>t", function()
+  vim.cmd("botright split")
+  vim.cmd("resize " .. math.floor(vim.o.lines / 5))
+  vim.cmd("terminal")
+  vim.cmd("startinsert")
+end, { desc = "Terminal in bottom split (20% height)" })
 
 -- Stay in visual mode after indenting
 vim.keymap.set("v", "<", "<gv")
